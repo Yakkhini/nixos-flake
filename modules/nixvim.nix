@@ -38,8 +38,9 @@
         register = "unnamedplus"; # Use the system clipboard
         providers.wl-copy.enable = true;
       };
-      colorscheme = "kanagawa-dragon";
+      colorscheme = "github_light_default";
       colorschemes = {
+        cyberdream.enable = true;
         catppuccin = {
           enable = true;
           settings = {
@@ -55,6 +56,7 @@
         kanagawa.enable = true;
         modus.enable = true;
         monokai-pro.enable = true;
+        nightfox.enable = true;
         onedark.enable = true;
         oxocarbon.enable = true;
       };
