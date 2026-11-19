@@ -1,6 +1,6 @@
-{...}: {
+{inputs, ...}: {
   flake.modules.nixos.display = {pkgs, ...}: {
-    services.displayManager.sessionPackages = [pkgs.niri];
+    services.displayManager.sessionPackages = [inputs.niri.packages.${pkgs.stdenv.hostPlatform.system}.niri-unstable];
 
     # Fix `graphical-session.target` too early issue.
     # Ref: https://github.com/NixOS/nixpkgs/pull/297434#issuecomment-2348783988

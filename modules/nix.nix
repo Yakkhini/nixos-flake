@@ -27,11 +27,13 @@
       "https://noctalia.cachix.org"
       "https://cache.numtide.com"
       "https://yakkhini.cachix.org"
+      "https://niri-epireyn.cachix.org"
     ];
     nix.settings.extra-trusted-public-keys = [
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
       "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
       "yakkhini.cachix.org-1:VEkiR+cHXNFEpx4XosK1aC0N1AgzZj5EEBOVH3EbcEs="
+      "niri-epireyn.cachix.org-1:tlVyFN7CtsDT+ZcLPS+ekFWeT1X6X4OqvWqbBMyIzFA="
     ];
 
     # Systemwide nixpkgs config

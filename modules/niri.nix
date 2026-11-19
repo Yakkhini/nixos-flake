@@ -1,9 +1,7 @@
 {inputs, ...}: {
-  flake.modules.homeManager.niri = {pkgs, ...}: {
-    imports = [
-      inputs.niri.homeModules.niri
-    ];
-
+  flake.modules.homeManager.niri = {pkgs, ...}: let
+    niri = inputs.niri.packages.${pkgs.stdenv.hostPlatform.system}.niri-unstable;
+  in {
     home.packages = [
       # Desktop Env
       ## Wayland
@@ -12,15 +10,17 @@
       pkgs.swayidle
       pkgs.sway-contrib.grimshot
       pkgs.grim
-      pkgs.xwayland-satellite
       ## icons & themes
       pkgs.viu
       pkgs.adw-gtk3
       pkgs.nwg-look
     ];
 
-    programs.niri.enable = true;
-    programs.niri.package = pkgs.niri;
+    wayland.windowManager.niri = {
+      enable = true;
+      package = niri;
+    };
+    services.gnome-keyring.enable = true;
 
     programs.noctalia = {
       enable = true;
@@ -28,16 +28,14 @@
 
     # Ref: https://wiki.nixos.org/wiki/Swayidle
     services.swayidle = let
-      # Lock command
-      # lock = "if pidof noctalia; then noctalia msg session lock; else pidof hyprlock || ${pkgs.niri}/bin/niri msg action spawn -- hyprlock; fi";
-      lock = "if ${pkgs.procps}/bin/pidof noctalia; then ${pkgs.niri}/bin/niri msg action spawn -- noctalia msg session lock; else pidof hyprlock || ${pkgs.niri}/bin/niri msg action spawn -- hyprlock; fi";
+      lock = "if ${pkgs.procps}/bin/pidof noctalia; then ${niri}/bin/niri msg action spawn -- noctalia msg session lock; else pidof hyprlock || ${niri}/bin/niri msg action spawn -- hyprlock; fi";
       # TODO: modify "display" function based on your window manager
       # Sway
       # display = status: "${pkgs.sway}/bin/swaymsg 'output * power ${status}'";
       # Hyprland
       # display = status: "hyprctl dispatch dpms ${status}";
       # Niri
-      display = status: "${pkgs.niri}/bin/niri msg action power-${status}-monitors";
+      display = status: "${niri}/bin/niri msg action power-${status}-monitors";
     in {
       enable = true;
       timeouts = [
@@ -101,12 +99,12 @@
         ];
         "org.freedesktop.impl.portal.Access" = "gtk";
         "org.freedesktop.impl.portal.Notification" = "gtk";
-        "org.freedesktop.impl.portal.ScreenCast" = "hyprland";
-        "org.freedesktop.impl.portal.Screenshot" = "hyprland";
+        "org.freedesktop.impl.portal.ScreenCast" = "gnome";
+        "org.freedesktop.impl.portal.Screenshot" = "gnome";
       };
       extraPortals = [
         pkgs.xdg-desktop-portal-gtk
-        pkgs.xdg-desktop-portal-hyprland
+        pkgs.xdg-desktop-portal-gnome
       ];
     };
   };

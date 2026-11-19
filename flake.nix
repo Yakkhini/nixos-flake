@@ -28,12 +28,9 @@
     };
     catppuccin.url = "github:catppuccin/nix";
     llm-agents.url = "github:numtide/llm-agents.nix";
+    niri.url = "github:epireyn/niri-flake";
     nixvim = {
       url = "github:nix-community/nixvim";
-    };
-    niri = {
-      url = "github:sodiboo/niri-flake";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
     zen-browser = {
       url = "github:0xc000022070/zen-browser-flake";
