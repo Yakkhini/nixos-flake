@@ -49,9 +49,9 @@
     programs = {
       gnupg.agent = {
         enable = true;
-        enableSSHSupport = true;
         pinentryPackage = pkgs.pinentry-qt;
       };
+      ssh.startAgent = true;
       git.enable = true;
       zsh.enable = true;
       dconf.enable = true;
