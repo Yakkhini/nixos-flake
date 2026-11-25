@@ -48,7 +48,7 @@
     nixpkgs.config = {
       allowUnfree = true;
       permittedInsecurePackages = [
-        "dingtalk-8.2.8.260818002"
+        "dingtalk-9.0.0.261105002"
       ];
       packageOverrides = pkgs: {
         fcitx5-rime = pkgs.fcitx5-rime.override {
