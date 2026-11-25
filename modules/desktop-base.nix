@@ -139,6 +139,12 @@
       hyprcursor.enable = true;
     };
 
+    catppuccin.qt5ct.enable = true;
+    qt = {
+      enable = true;
+      platformTheme.name = "qtct";
+    };
+
     catppuccin.gtk.icon = {
       enable = true;
       accent = "maroon";
