@@ -30,6 +30,13 @@
           efiSupport = false;
         };
 
+        boot.kernelPackages = pkgs.linuxPackages_xanmod;
+        boot.kernelModules = ["sch_fq"];
+        boot.kernel.sysctl = {
+          "net.core.default_qdisc" = "fq";
+          "net.ipv4.tcp_congestion_control" = "bbr";
+        };
+
         services.qemuGuest.enable = true;
         services.resolved.enable = true;
         services.cloud-init = {
