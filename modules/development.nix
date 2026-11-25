@@ -4,16 +4,20 @@
       #Code
       inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.omp
 
-      pkgs.ruby
-      pkgs.ruby.gems.solargraph
-      pkgs.gnumake
-      pkgs.uv
-      pkgs.ruff
-      pkgs.nixd
-      pkgs.rustup
+      pkgs.antigravity-cli
+      pkgs.paseo-desktop
+
+      pkgs.autocorrect
       pkgs.clang
       pkgs.clang-tools
-      pkgs.autocorrect
+      pkgs.gnumake
+      pkgs.nixd
+      pkgs.paseo
+      pkgs.ruby
+      pkgs.ruby.gems.solargraph
+      pkgs.ruff
+      pkgs.rustup
+      pkgs.uv
     ];
 
     programs.neovide = {
