@@ -15,6 +15,7 @@
       enable = true;
       ports = [22112];
       settings = {
+        PasswordAuthentication = false;
         PermitRootLogin = "no";
       };
     };
