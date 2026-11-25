@@ -40,6 +40,18 @@
           "net.ipv4.tcp_congestion_control" = "bbr";
         };
 
+        boot.zswap = {
+          enable = true;
+          maxPoolPercent = 20;
+        };
+
+        swapDevices = [
+          {
+            device = "/var/lib/swapfile";
+            size = 2 * 1024;
+          }
+        ];
+
         services.qemuGuest.enable = true;
         services.resolved.enable = true;
         services.cloud-init = {
@@ -73,10 +85,25 @@
           };
         };
 
+        services.journald.settings.Journal = {
+          SystemMaxUse = "200M";
+        };
+
+        nix.gc = {
+          automatic = true;
+          dates = "weekly";
+          options = "--delete-older-than 14d";
+        };
+        nix.optimise = {
+          automatic = true;
+          dates = ["weekly"];
+        };
+
         environment.systemPackages = map lib.lowPrio [
           pkgs.curl
           pkgs.fastfetch
           pkgs.gitMinimal
+          pkgs.helix
         ];
 
         users.users.root.openssh.authorizedKeys.keys = [
